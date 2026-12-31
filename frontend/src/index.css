@@ -1,0 +1,82 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "./styles/tokens.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Fonts */
+  --font-heading: var(--font-sans);
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-serif: "Instrument Serif", Georgia, serif;
+
+  /* Neutral semantic utilities */
+  --color-canvas: var(--gray-00);
+  --color-surface: var(--gray-50);
+  --color-surface-pressed: var(--gray-100);
+  --color-border-hairline: var(--gray-200);
+  --color-border-strong: var(--gray-300);
+  --color-disabled: var(--gray-400);
+  --color-muted-text: var(--gray-500);
+  --color-body: var(--gray-600);
+  --color-subheading: var(--gray-800);
+  --color-ink: var(--gray-1k);
+
+  /* Ember accent utilities */
+  --color-ember: var(--accent);
+  --color-ember-text: var(--accent-text);
+  --color-ember-solid: var(--accent-solid);
+  --color-ember-solid-hover: var(--accent-solid-hover);
+  --color-ember-tint: var(--accent-tint);
+  --color-ember-tint-border: var(--accent-tint-border);
+  --color-ember-tint-text: var(--accent-tint-text);
+
+  /* Semantic utilities (toasts, validation, status dots only) */
+  --color-success: var(--success);
+  --color-success-tint: var(--success-tint);
+  --color-error: var(--error);
+  --color-error-tint: var(--error-tint);
+  --color-warning: var(--warning);
+
+  /* shadcn compatibility mappings (zero stock grey, zero blue) */
+  --color-background: var(--gray-00);
+  --color-foreground: var(--gray-1k);
+  --color-card: var(--gray-00);
+  --color-card-foreground: var(--gray-1k);
+  --color-popover: var(--gray-00);
+  --color-popover-foreground: var(--gray-1k);
+  --color-primary: var(--gray-1k);
+  --color-primary-foreground: var(--gray-00);
+  --color-secondary: var(--gray-100);
+  --color-secondary-foreground: var(--gray-1k);
+  --color-muted: var(--gray-50);
+  --color-muted-foreground: var(--gray-500);
+  --color-accent: var(--gray-100);
+  --color-accent-foreground: var(--gray-1k);
+  --color-destructive: var(--error);
+  --color-border: var(--gray-200);
+  --color-input: var(--gray-200);
+  --color-ring: var(--accent);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+}
+
+@layer base {
+  * {
+    @apply border-border-hairline;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-canvas text-ink;
+  }
+}
