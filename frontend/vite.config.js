@@ -7,7 +7,7 @@ import { fileURLToPath, URL } from 'node:url'
 export default defineConfig({
   devtools: {
     // Remove this `apply` property to enable devtools for build as well
-    apply: 'serve',
+    apply: 'serve', embeddedVisibility: 'passive',
   },
   plugins: [react(), tailwindcss()],
   resolve: {

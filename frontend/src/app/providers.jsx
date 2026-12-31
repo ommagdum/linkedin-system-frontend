@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { QueryClientProvider } from "@tanstack/react-query";
-import { Toaster } from "sonner";
+import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { queryClient } from "@/lib/queryClient";
+import { ThemeProvider } from "./themeProvider";
 
 function useIsMobile() {
   const [isMobile, setIsMobile] = useState(() =>
@@ -22,14 +24,19 @@ export function AppProviders({ children }) {
   const isMobile = useIsMobile();
 
   return (
-    <QueryClientProvider client={queryClient}>
-      {children}
-      <Toaster
-        position={isMobile ? "top-center" : "bottom-right"}
-        toastOptions={{
-          className: "text-sm",
-        }}
-      />
-    </QueryClientProvider>
+    <ThemeProvider>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          {children}
+          <Toaster
+            position={isMobile ? "top-center" : "bottom-right"}
+            toastOptions={{
+              className: "text-sm font-sans",
+            }}
+          />
+        </TooltipProvider>
+      </QueryClientProvider>
+    </ThemeProvider>
+
   );
 }
