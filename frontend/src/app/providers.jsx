@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { queryClient } from "@/lib/queryClient";
 import { ThemeProvider } from "./themeProvider";
+import { AuthProvider } from "@/features/auth/authContext";
 
 function useIsMobile() {
   const [isMobile, setIsMobile] = useState(() =>
@@ -26,15 +27,19 @@ export function AppProviders({ children }) {
   return (
     <ThemeProvider>
       <QueryClientProvider client={queryClient}>
-        <TooltipProvider>
-          {children}
-          <Toaster
-            position={isMobile ? "top-center" : "bottom-right"}
-            toastOptions={{
-              className: "text-sm font-sans",
-            }}
-          />
-        </TooltipProvider>
+
+        <AuthProvider>
+          <TooltipProvider>
+            {children}
+            <Toaster
+              position={isMobile ? "top-center" : "bottom-right"}
+              toastOptions={{
+                className: "text-sm font-sans",
+              }}
+            />
+          </TooltipProvider>
+        </AuthProvider>
+
       </QueryClientProvider>
     </ThemeProvider>
 

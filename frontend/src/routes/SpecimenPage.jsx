@@ -25,9 +25,12 @@ import { EmptyState } from "@/components/shared/EmptyState";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { ErrorState } from "@/components/shared/ErrorState";
 import { Spinner } from "@/components/shared/Spinner";
+import { ProfileCompletenessCard } from "@/features/users/components/ProfileCompletenessCard";
+import { useAuth } from "@/features/auth/authContext";
 
 export function SpecimenPage() {
   const { theme, resolvedTheme, setTheme } = useTheme();
+  const { session, isAuthenticated, login, logout } = useAuth();
 
   return (
     <div className="min-h-screen bg-canvas text-ink">
@@ -50,6 +53,50 @@ export function SpecimenPage() {
       />
 
       <main className="mx-auto max-w-3xl space-y-8 px-6 py-8">
+        <section className="max-w-sm space-y-3">
+          <MetaLine items={["Preview", "Auth session"]} />
+          <Card>
+            <CardContent className="space-y-3 pt-4">
+              <p className="text-sm text-body">
+                Signed in: <span className="font-mono text-ink">{String(isAuthenticated)}</span>
+              </p>
+              {session && (
+                <p className="text-sm text-body">
+                  User: <span className="font-medium text-ink">{session.firstName} {session.lastName}</span>
+                </p>
+              )}
+              <div className="flex gap-2">
+                <Button
+                  size="sm"
+                  variant="accent"
+                  onClick={() =>
+                    login({
+                      accessToken: "demo-token",
+                      userId: "123e4567-e89b-12d3-a456-426614174000",
+                      email: "om@example.com",
+                      firstName: "Om",
+                      lastName: "Magdum",
+                    })
+                  }
+                >
+                  Fake login
+                </Button>
+                <Button size="sm" variant="outline" onClick={logout}>
+                  Logout
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </section>
+        <section className="max-w-sm  space-y-3">
+          <MetaLine items={["Preview", "ProfileCompletenessCard"]} />
+          <ProfileCompletenessCard user={{
+            headline: "Backend Engineer",
+            about: "Building distributed systems.",
+            skills: ["Java"],
+          }}
+            onEditClick={() => toast("Opens edit profile dialog")} />
+        </section>
         {/* Typography */}
         <section className="space-y-3">
           <MetaLine items={["Typography", `Active: ${resolvedTheme}`]} />
